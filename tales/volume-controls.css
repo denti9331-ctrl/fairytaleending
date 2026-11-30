@@ -1,0 +1,102 @@
+
+.sound-controls, .reader-audio-controls { position: relative; }
+.sound-controls:not([hidden]), .reader-audio-controls {
+  width: 112px;
+  justify-content: space-around;
+}
+.main-intro .sound-controls { position: absolute; }
+
+.sound-controls .audio-volume, .reader-audio-controls .audio-volume {
+  --slide-offset: -8px;
+  position: absolute;
+  z-index: 8;
+  top: calc(100% + 3px);
+  left: 25%;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  width: 48px;
+  padding: 10px 5px;
+  box-sizing: border-box;
+  border: 1px solid rgb(209 184 148 / 35%);
+  border-radius: 12px;
+  background: rgb(23 25 24 / 65%);
+  color: #eee4d4;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, var(--slide-offset));
+  transition: opacity 220ms ease, transform 260ms ease, visibility 0s 260ms;
+  pointer-events: none;
+}
+.sound-controls .audio-volume[data-volume-panel="effects"],
+.reader-audio-controls .audio-volume[data-volume-panel="effects"] { left: 75%; }
+.main-intro .sound-controls .audio-volume {
+  --slide-offset: 8px;
+  top: auto;
+  bottom: calc(100% + 3px);
+}
+.sound-controls .audio-volume[data-open], .reader-audio-controls .audio-volume[data-open] {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition-delay: 0s;
+  pointer-events: auto;
+}
+
+.audio-volume input {
+  --volume-fill: 100%;
+  --volume-track: linear-gradient(to top, #d1b894 0 var(--volume-fill), #62605a var(--volume-fill) 100%);
+  appearance: none;
+  -webkit-appearance: none;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  display: block;
+  width: 26px;
+  height: clamp(68px, 16vh, 112px);
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+}
+.audio-volume input::-webkit-slider-runnable-track {
+  width: 2px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--volume-track);
+}
+.audio-volume input::-moz-range-track {
+  width: 2px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--volume-track);
+}
+.audio-volume input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 9px;
+  height: 9px;
+  margin-left: -3.5px;
+  border: 0;
+  border-radius: 50%;
+  background: #eee4d4;
+}
+.audio-volume input::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border: 0;
+  border-radius: 50%;
+  background: #eee4d4;
+}
+.audio-volume input:focus-visible {
+  outline: 1px solid #d1b894;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+@media (max-width: 700px) {
+  .main-navigation .sound-controls { position: absolute; }
+  .sound-controls:not([hidden]), .reader-audio-controls { width: 94px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sound-controls .audio-volume, .reader-audio-controls .audio-volume { transition: none; }
+}
